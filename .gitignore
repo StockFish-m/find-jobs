@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Private / Personal Data & Session Cookies (NEVER COMMIT)
+session.json
+Intern_Jobs.md
+jobs_db.json
+seen_posts.json
+scraper_log.txt
+*.log
+
+# Environment & Secrets
+.env
+.env.*
+
+# OS & Temp files
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak

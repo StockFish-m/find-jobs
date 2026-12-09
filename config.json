@@ -1,0 +1,64 @@
+{
+  "groups": [
+    "https://www.facebook.com/groups/777110019027822",
+    "https://www.facebook.com/groups/vieclamcnttdn",
+    "https://www.facebook.com/groups/jobITDaNang",
+    "https://www.facebook.com/groups/itdanang",
+    "https://www.facebook.com/groups/1001557246671612",
+    "https://www.facebook.com/groups/1261520704501124",
+    "https://www.facebook.com/groups/533932866958136",
+    "https://www.facebook.com/groups/2294650930891084",
+    "https://www.facebook.com/groups/gioithieuvieclamcnttdanang"
+  ],
+  "entryKeywords": [
+    "intern", "internship", "thực tập", "thực tập sinh", "fresher",
+    "tập sự", "tts", "học việc", "chưa có kinh nghiệm", "chưa có kn",
+    "cộng tác viên", "ctv", "parttime", "part-time",
+    "no exp", "no-exp", "0-1 năm", "0-1 yoe", "0-1yoe", "0yoe", "0 yoe",
+    "freser", "inter", "trainee", "ojt",
+    "không yêu cầu kn", "không yêu cầu kinh nghiệm", "không yc kinh nghiệm", "không yc kn",
+    "khong yeu cau kinh nghiem", "khong yc kn",
+    "dấu mộc", "hỗ trợ dấu mộc", "chấp nhận sinh viên", "nhận sinh viên",
+    "sinh viên năm cuối", "sinh viên năm 3", "sinh viên năm 4",
+    "mới tốt nghiệp", "mới ra trường"
+  ],
+  "generalKeywords": [
+    "developer", "dev", "lập trình viên", "engineer", "kỹ sư", "programmer"
+  ],
+  "technologies": [
+    "it", "cntt", "công nghệ thông tin", "kỹ thuật phần mềm", "khoa học máy tính",
+    "software", "phần mềm", "lập trình", "lập trình viên", "developer", "dev", "engineer", "kỹ sư", "programmer", "coder",
+    "hệ thống", "system", "infrastructure", "hạ tầng", "cloud", "aws", "azure", "gcp", "network", "mạng", "server", "database", "csdl", "viễn thông",
+    "java", "spring", "springboot", "spring boot", "hibernate", "jpa", "jsp", "servlet", "jdbc",
+    "web", "frontend", "front-end", "backend", "back-end", "fullstack", "full-stack",
+    "mobile", "ios", "android", "flutter", "react native", "swift", "kotlin", "dart",
+    "react", "reactjs", "node", "nodejs", "js", "javascript", "typescript", "nextjs", "nestjs", "html", "css", "vue", "vuejs", "angular", "php", "laravel",
+    ".net", "dotnet", "asp.net", "c#", "c++", "c/c++", "python", "django", "fastapi", "flask", "golang", "ruby", "rails", "rust",
+    "sql", "mysql", "postgresql", "mongodb", "git", "linux", "docker", "kubernetes", "k8s",
+    "embedded", "nhúng", "iot", "aiot", "firmware", "hardware", "ebd", "mbd", "autosar", "vi mạch", "semiconductor", "fpga", "pcb",
+    "game", "unity", "unreal", "cocos",
+    "tester", "testing", "manual test", "automation test", "auto test", "kiểm thử", "qa", "qc", "pqa", "sdet",
+    "devops", "sre", "sysadmin", "helpdesk", "it support", "support engineer", "technical support", "ams", "vận hành hệ thống",
+    "data", "data analyst", "data engineer", "data science", "power bi", "tableau",
+    "ai engineer", "ai developer", "ai intern", "ai agent", "ai/ml", "trí tuệ nhân tạo", "machine learning", "deep learning", "computer vision", "nlp", "llm", "genai",
+    "cybersecurity", "security", "pentest", "pentester", "soc", "an toàn thông tin", "attt",
+    "business analyst", "it ba", "ba intern", "ba fresher", "itpm", "it pm", "ui/ux", "ui-ux", "ux/ui", "figma", "product design", "solution builder",
+    "erp", "sap", "odoo", "salesforce", "servicenow", "outsystems", "lowcode", "low-code", "blockchain", "web3"
+  ],
+  "excludeTech": [
+    "sales", "sale", "sales it", "sales b2b", "telesale", "kinh doanh",
+    "marketing", "ua marketing", "digital marketing", "social content", "content", "copywriter", "seeding", "livestream", "tiktok", "video editor", "dựng phim",
+    "hr & admin", "hr admin", "nhân sự", "hành chính", "recruiter", "talent acquisition", "tts tuyển dụng", "thực tập sinh tuyển dụng",
+    "cskh", "chăm sóc khách hàng", "tư vấn bán hàng", "tư vấn phần mềm", "kế toán", "thu ngân",
+    "comtor", "biên phiên dịch", "phiên dịch",
+    "giao vận", "giao hàng", "shipper", "thợ điện", "thi công điện", "vận hành tòa nhà", "bảo trì tòa nhà", "sửa chữa máy tính", "máy in",
+    "thiết kế đồ họa", "graphic designer", "nội thất", "in ấn",
+    "học bổng", "thạc sĩ", "tuyển sinh", "khai giảng", "khóa học", "giảng viên", "giáo viên", "trợ giảng", "gia sư", "hội thảo", "webinar"
+  ],
+  "excludeLevel": [
+    "senior", "middle", "lead", "leader", "manager", "trưởng nhóm", "trưởng phòng", "giám đốc", "mid-level", "seniority", "principal", "architect", "head of"
+  ],
+  "locations": [
+    "đà nẵng", "da nang", "danang", "dn", "hải châu", "thanh khê", "sơn trà", "ngũ hành sơn", "liên chiểu", "cẩm lệ", "hòa vang", "remote", "từ xa"
+  ]
+}

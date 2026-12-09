@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FB Job Finder - Bảng Điều Khiển Cào Tuyển Dụng</title>
+  <!-- Google Fonts: Outfit & Fira Code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <i class="fa-solid fa-spider-web glow-icon"></i>
+          <span>FB Job Finder</span>
+        </div>
+        <p class="subtitle">Hệ thống cào & lọc tự động</p>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-tab="jobs">
+          <i class="fa-solid fa-briefcase"></i>
+          <span>Tin Tuyển Dụng</span>
+          <span class="badge" id="jobs-count-badge">0</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="config">
+          <i class="fa-solid fa-sliders"></i>
+          <span>Bộ Lọc & Nhóm</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="scheduler">
+          <i class="fa-solid fa-clock"></i>
+          <span>Lịch Chạy Tự Động</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="runner">
+          <i class="fa-solid fa-play"></i>
+          <span>Bàn Điều Khiển Run</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="logs">
+          <i class="fa-solid fa-file-lines"></i>
+          <span>Nhật Ký Scraper</span>
+        </a>
+      </nav>
+
+      <!-- Sidebar Footer Status -->
+      <div class="sidebar-status">
+        <div class="status-title">Trạng Thái Hệ Thống</div>
+        <div class="status-item">
+          <span>Facebook Session:</span>
+          <span id="status-fb" class="status-badge status-loading">Đang kiểm tra...</span>
+        </div>
+        <div class="status-item">
+          <span>Hẹn Giờ Quét:</span>
+          <span id="status-scheduler" class="status-badge status-loading">Đang kiểm tra...</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="content-area">
+      <!-- Top header bar -->
+      <header class="top-bar">
+        <h1 id="page-title">Tin Tuyển Dụng Đã Thu Thập</h1>
+        <div class="top-actions">
+          <button class="btn btn-primary btn-sm ripple" id="quick-run-btn">
+            <i class="fa-solid fa-play"></i> Chạy Quét Ngay
+          </button>
+        </div>
+      </header>
+
+      <div class="tab-content-wrapper">
+        <!-- 1. TAB JOBS -->
+        <section id="tab-jobs" class="tab-panel active">
+          <div class="jobs-controls-bar">
+            <div class="search-box">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="search-input" placeholder="Tìm kiếm theo từ khóa, người đăng, nội dung...">
+            </div>
+            <div class="filter-group">
+              <select id="group-filter" class="form-select">
+                <option value="all">Tất cả các nhóm</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="jobs-split-layout">
+            <!-- Left panel: List of jobs -->
+            <div class="jobs-list-container">
+              <div class="list-header">
+                <span id="filtered-count">Đang tải việc làm...</span>
+              </div>
+              <div id="jobs-list" class="jobs-list">
+                <!-- Dynamic job cards will go here -->
+              </div>
+            </div>
+
+            <!-- Right panel: Job Details -->
+            <div class="job-detail-container">
+              <div id="job-detail-empty" class="detail-empty">
+                <i class="fa-solid fa-briefcase"></i>
+                <p>Chọn một bài đăng từ danh sách bên trái để xem chi tiết nội dung tuyển dụng.</p>
+              </div>
+              <div id="job-detail-content" class="job-detail-content hidden">
+                <div class="detail-header">
+                  <div class="author-info">
+                    <div class="author-avatar"><i class="fa-solid fa-user"></i></div>
+                    <div>
+                      <h2 id="det-author">Tên người đăng</h2>
+                      <p id="det-time">Thời gian quét</p>
+                    </div>
+                  </div>
+                  <div class="detail-actions">
+                    <button id="det-delete-btn" class="btn btn-danger btn-icon-only" title="Xóa tin tuyển dụng này">
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                    <a id="det-fb-link" href="#" target="_blank" class="btn btn-primary">
+                      Xem Trên FB <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                  </div>
+                </div>
+                <div class="detail-meta-grid">
+                  <div class="meta-item">
+                    <span class="meta-label">Nhóm nguồn:</span>
+                    <a id="det-group-link" href="#" target="_blank" class="meta-value">Đang tải...</a>
+                  </div>
+                </div>
+                <div class="detail-body">
+                  <h3>Nội dung bài viết</h3>
+                  <div id="det-body-text" class="post-content-raw"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. TAB CONFIG -->
+        <section id="tab-config" class="tab-panel">
+          <div class="glass-card">
+            <div class="card-header">
+              <h2>Cấu Hình Quét & Lọc</h2>
+              <p>Điều chỉnh các từ khóa, nhóm Facebook mục tiêu và địa điểm để hệ thống lọc chính xác cơ hội việc làm.</p>
+            </div>
+            
+            <form id="config-form" class="config-form">
+              <!-- Facebook Groups Section -->
+              <div class="form-section">
+                <h3><i class="fa-brands fa-facebook"></i> Các Nhóm Facebook Theo Dõi</h3>
+                <p class="section-desc">Danh sách URL các nhóm Facebook cần quét tin tuyển dụng.</p>
+                <div id="groups-list-inputs" class="groups-inputs">
+                  <!-- Dynamic group inputs -->
+                </div>
+                <button type="button" id="add-group-btn" class="btn btn-secondary btn-sm mt-2">
+                  <i class="fa-solid fa-plus"></i> Thêm Nhóm Mới
+                </button>
+              </div>
+
+              <!-- Keywords Section -->
+              <div class="form-section">
+                <h3><i class="fa-solid fa-key"></i> Từ Khóa Bộ Lọc</h3>
+                <p class="section-desc">Tin tuyển dụng được chấp nhận khi chứa ít nhất một từ khóa Công nghệ VÀ từ khóa Cấp độ, đồng thời không chứa các từ khóa Loại trừ.</p>
+
+                <div class="grid-2-col">
+                  <!-- Tech Keywords -->
+                  <div class="input-tag-group">
+                    <label for="config-tech">Từ khóa Công nghệ (ví dụ: java, react, node...)</label>
+                    <div class="tag-input-container" id="tech-tags-container">
+                      <input type="text" id="tech-input-text" placeholder="Nhập tag rồi ấn Enter...">
+                    </div>
+                  </div>
+
+                  <!-- Entry level Keywords -->
+                  <div class="input-tag-group">
+                    <label for="config-entry">Từ khóa Cấp độ Thấp/Intern (intern, fresher, thực tập...)</label>
+                    <div class="tag-input-container" id="entry-tags-container">
+                      <input type="text" id="entry-input-text" placeholder="Nhập tag rồi ấn Enter...">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grid-2-col mt-3">
+                  <!-- General levels -->
+                  <div class="input-tag-group">
+                    <label for="config-general">Từ khóa Chức danh Chung (dev, lập trình viên, engineer...)</label>
+                    <div class="tag-input-container" id="general-tags-container">
+                      <input type="text" id="general-input-text" placeholder="Nhập tag rồi ấn Enter...">
+                    </div>
+                  </div>
+
+                  <!-- Target Locations -->
+                  <div class="input-tag-group">
+                    <label for="config-locations">Địa điểm Lọc (đà nẵng, remote, từ xa...)</label>
+                    <div class="tag-input-container" id="location-tags-container">
+                      <input type="text" id="location-input-text" placeholder="Nhập tag rồi ấn Enter...">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grid-2-col mt-3">
+                  <!-- Excluded Tech -->
+                  <div class="input-tag-group">
+                    <label for="config-exclude-tech">CẤM Công nghệ loại trừ (python, design, figma, .net...)</label>
+                    <div class="tag-input-container tag-danger" id="extech-tags-container">
+                      <input type="text" id="extech-input-text" placeholder="Nhập tag rồi ấn Enter...">
+                    </div>
+                  </div>
+
+                  <!-- Excluded Levels -->
+                  <div class="input-tag-group">
+                    <label for="config-exclude-level">CẤM Cấp độ cao loại trừ (senior, lead, manager...)</label>
+                    <div class="tag-input-container tag-danger" id="exlevel-tags-container">
+                      <input type="text" id="exlevel-input-text" placeholder="Nhập tag rồi ấn Enter...">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-footer">
+                <button type="submit" class="btn btn-primary btn-lg">
+                  <i class="fa-solid fa-floppy-disk"></i> Lưu Tất Cả Cấu Hình
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- 3. TAB SCHEDULER -->
+        <section id="tab-scheduler" class="tab-panel">
+          <div class="glass-card max-width-md">
+            <div class="card-header">
+              <h2>Lịch Quét Tự Động Hàng Ngày</h2>
+              <p>Quản lý tác vụ Windows Task Scheduler chạy tự động cào bài đăng hằng ngày trong nền.</p>
+            </div>
+            
+            <div class="scheduler-status-card">
+              <div class="card-detail-item">
+                <span class="label">Tên tác vụ Windows:</span>
+                <strong id="sched-name">\FB_Job_Scraper</strong>
+              </div>
+              <div class="card-detail-item">
+                <span class="label">Trạng thái:</span>
+                <span id="sched-status" class="status-badge status-success">Đang kiểm tra...</span>
+              </div>
+              <div class="card-detail-item">
+                <span class="label">Thời gian chạy lần tới:</span>
+                <strong id="sched-next">Đang tải...</strong>
+              </div>
+            </div>
+
+            <div class="scheduler-edit-box mt-4">
+              <h3>Thay đổi thời gian chạy</h3>
+              <p class="section-desc text-sm">Chọn giờ chạy quét hàng ngày (Hệ thống sẽ chạy ngầm và gửi thông báo Toast nếu có tin tuyển dụng phù hợp).</p>
+              
+              <div class="scheduler-form-inline">
+                <div class="input-time-wrapper">
+                  <i class="fa-regular fa-clock"></i>
+                  <input type="time" id="sched-time-input" value="15:00">
+                </div>
+                <button id="save-sched-btn" class="btn btn-primary">
+                  Cập Nhật Giờ Chạy
+                </button>
+              </div>
+              <p id="sched-error-msg" class="text-danger mt-2 text-sm hidden"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. TAB RUNNER -->
+        <section id="tab-runner" class="tab-panel">
+          <div class="runner-layout">
+            <div class="runner-controls glass-card">
+              <h2>Điều Khiển Tiến Trình</h2>
+              <p class="text-sm">Bạn có thể chạy thử quy trình cào dữ liệu ngay lập tức, hoặc đăng nhập lại Facebook để làm mới session cookie.</p>
+              
+              <div class="runner-buttons mt-4">
+                <button id="run-scraper-btn" class="btn btn-primary btn-block">
+                  <i class="fa-solid fa-play"></i> Bắt đầu Quét dữ liệu
+                </button>
+                
+                <button id="run-login-btn" class="btn btn-secondary btn-block">
+                  <i class="fa-solid fa-arrow-right-to-bracket"></i> Đăng nhập lại Facebook
+                </button>
+              </div>
+
+              <div class="runner-interactive-actions mt-4 hidden" id="runner-interactive-section">
+                <h4>Hành động Đăng nhập</h4>
+                <p class="text-xs">Sau khi đăng nhập thành công trên trình duyệt vừa mở ra, nhấn nút bên dưới để ghi nhận session.</p>
+                <button id="submit-login-btn" class="btn btn-success btn-block mt-2">
+                  <i class="fa-solid fa-check"></i> Xác Nhận Lưu Login Session
+                </button>
+              </div>
+
+              <div class="runner-kill-section mt-4 hidden" id="runner-kill-section">
+                <button id="kill-proc-btn" class="btn btn-danger btn-block">
+                  <i class="fa-solid fa-stop"></i> Dừng Tiến Trình Hiện Tại
+                </button>
+              </div>
+            </div>
+
+            <div class="runner-terminal-wrapper">
+              <div class="terminal-header">
+                <div class="terminal-dots">
+                  <span class="dot red"></span>
+                  <span class="dot yellow"></span>
+                  <span class="dot green"></span>
+                </div>
+                <div class="terminal-title">Console Output - Realtime logs</div>
+                <button id="clear-term-btn" class="btn btn-sm btn-dark" title="Xóa màn hình console">
+                  <i class="fa-solid fa-trash-can"></i>
+                </button>
+              </div>
+              <div class="terminal-body" id="terminal-output">
+                [Hệ thống] Trạng thái: Sẵn sàng.<br>
+                [Hệ thống] Nhấn "Bắt đầu Quét dữ liệu" để xem nhật ký hoạt động tại đây.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. TAB LOGS -->
+        <section id="tab-logs" class="tab-panel">
+          <div class="glass-card">
+            <div class="card-header flex-header">
+              <div>
+                <h2>Nhật Ký Quét Dữ Liệu</h2>
+                <p>Xem tệp scraper_log.txt để kiểm tra lịch sử hoạt động và các thông tin cào trước đó.</p>
+              </div>
+              <button id="refresh-logs-btn" class="btn btn-secondary">
+                <i class="fa-solid fa-arrows-rotate"></i> Tải Lại Nhật Ký
+              </button>
+            </div>
+            
+            <div class="log-viewer-container mt-3">
+              <pre id="log-file-content">Đang tải log file...</pre>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast Notification System -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Client JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>
