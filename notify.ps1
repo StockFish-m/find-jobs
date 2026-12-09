@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$Title,
     [string]$Message,
     [string]$Url
@@ -17,7 +17,7 @@ $Template = @"
         </binding>
     </visual>
     <actions>
-        <action content="Xem bÃ i Ä‘Äƒng" arguments="$Url" activationType="protocol"/>
+        <action content="Xem bài đăng" arguments="$Url" activationType="protocol"/>
     </actions>
 </toast>
 "@
